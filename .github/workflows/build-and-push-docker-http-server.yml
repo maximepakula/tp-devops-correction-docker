@@ -1,4 +1,4 @@
-name: Build and Push Docker in Github & Docker Hub
+name: Build and Push Docker "http-server" image in Github & Docker Hub
 
 on:
   workflow_run:
@@ -8,16 +8,17 @@ on:
 
 jobs:
   build-and-push-docker-images:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.ref == 'refs/heads/master' }}
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'master' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+
       - name: Login to Docker Hub
         run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login --username ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
-      - name: Build and push backend image
+
+      - name: Build and push http-server image
         uses: docker/build-push-action@v6
         with:
-          context: ./simple-api
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/tp-devops-simple-api:latest
-          push: true
-      # Ajoute ici les autres images si besoin
+          context: ./http-server
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/tp-devops-http-server:latest
+          push: ${{ github.ref == 'refs/heads/main' }}
