@@ -5,10 +5,12 @@ on:
     branches:
       - master
       - develop
+      - feature_1
   pull_request:
     branches:
       - master
       - develop
+      - feature_1
 
 jobs:
   test-backend:
