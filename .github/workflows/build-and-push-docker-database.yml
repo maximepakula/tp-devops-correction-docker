@@ -1,13 +1,14 @@
 name: Build and Push Docker "database" image in Github & Docker Hub
 
 on:
-  push:
-    branches:
-      - master
-  pull_request:
+  workflow_run:
+    workflows: ["Test Backend Using Maven and SonarCloud"]
+    types:
+      - completed
 
 jobs:
   build-and-push-docker-images:
+    if: ${{ github.event.workflow_run.head_branch == 'master' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
