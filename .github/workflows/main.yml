@@ -24,7 +24,7 @@ jobs:
   # Cette étape lance une analyse SonarCloud pour garantir la qualité et la sécurité du code à chaque commit.
       - name: SonarCloud analysis
         working-directory: simple-api
-        run: mvn -B verify sonar:sonar -Dsonar.projectKey=devops-tp2_simple-api -Dsonar.organization=devops-tp2 -Dsonar.host.url=https://sonarcloud.io -Dsonar.login=${{ secrets.SONAR_TOKEN }} --file ./pom.xml
+        run: mvn -B verify sonar:sonar -Dsonar.projectKey=devops-tp2_simple-api -Dsonar.organization=devops-tp2 -Dsonar.host.url=https://sonarcloud.io -Dsonar.login=${{ secrets.SONAR_TOKEN }}  --file ./pom.xml
 
   build-and-push-docker-images:
     needs: test-backend
