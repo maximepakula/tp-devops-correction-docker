@@ -2,7 +2,7 @@ name: Build and Push Docker in Github & Docker Hub
 
 on:
   workflow_run:
-    workflows: ["Test Backend"]
+    workflows: ["Test Backend Using Maven and SonarCloud"]
     types:
       - completed
 
