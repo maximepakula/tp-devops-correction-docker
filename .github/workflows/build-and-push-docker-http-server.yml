@@ -1,10 +1,10 @@
 name: Build and Push Docker "http-server" image in Github & Docker Hub
 
 on:
-  workflow_run:
-    workflows: ["Test Backend Using Maven and SonarCloud"]
-    types:
-      - completed
+  push:
+    branches:
+      - master
+  pull_request:
 
 jobs:
   build-and-push-docker-images:
@@ -21,4 +21,4 @@ jobs:
         with:
           context: ./http-server
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/tp-devops-http-server:latest
-          push: ${{ github.ref == 'refs/heads/main' }}
+          push: true
