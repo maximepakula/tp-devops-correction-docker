@@ -1,0 +1,8 @@
+all:
+  vars:
+    ansible_user: admin
+  children:
+    prod:
+      hosts:
+        school-server:
+          ansible_host: fatimetou.abdel-mola.takima.school
